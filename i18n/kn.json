@@ -1,0 +1,10 @@
+{
+  "_note": "Fixed sentence templates. Numbers come from the ledger only. Kannada wording needs review by a native speaker before any public use.",
+  "mirror_intro": "ನಿಮ್ಮ ಚಿನ್ನದ ಪರೀಕ್ಷೆಯ ಫಲಿತಾಂಶಗಳು ಇಲ್ಲಿ ಒಂದೊಂದಾಗಿ ತೋರಿಸಲಾಗುತ್ತಿವೆ. ಪ್ರತಿ ಸಂಖ್ಯೆಯ ಮೂಲವನ್ನು ನೋಡಿ.",
+  "explain_weights": "ಒಟ್ಟು ತೂಕ {gross_weight_g} ಗ್ರಾಂ. ಚಿನ್ನವಲ್ಲದ ತೂಕ {non_gold_weight_g} ಗ್ರಾಂ. ನಿವ್ವಳ ತೂಕ {net_weight_g} ಗ್ರಾಂ.",
+  "explain_fineness": "ಶುದ್ಧತೆ {fineness_percent} ಪ್ರತಿಶತ. ಈ ಮಾಹಿತಿ ಹಾಲ್‌ಮಾರ್ಕ್‌ನಿಂದ ಬಂದಿದೆ, ಸ್ವತಂತ್ರವಾಗಿ ಪರೀಕ್ಷಿಸಲಾಗಿಲ್ಲ.",
+  "explain_offer": "ಶುದ್ಧ ಚಿನ್ನದ ಮೌಲ್ಯ ₹{gross_value}. ಒಟ್ಟು ಕಡಿತ ₹{total_deductions}. ನಿಮ್ಮ ಪ್ರಸ್ತಾವನೆ ₹{offer}.",
+  "explain_flags": "{flag_count} ಕಡಿತಗಳು ಪೋಸ್ಟ್ ಮಾಡಿದ ಶುಲ್ಕಕ್ಕಿಂತ ಹೆಚ್ಚಾಗಿವೆ. ನೀವು ಪರಿಶೀಲನೆ ಕೋರಬಹುದು.",
+  "explain_consent": "ಪ್ರಸ್ತಾವನೆ ಒಪ್ಪುವುದು ಮತ್ತು ಸಹಿ ಮಾಡಿದ ರಸೀದಿಗೆ ಸಮ್ಮತಿ ನೀಡುವುದು ಎರಡು ಪ್ರತ್ಯೇಕ ಹಂತಗಳು.",
+  "explain_receipt": "ಈ ರಸೀದಿಗೆ ಸಹಿ ಇದೆ. ಯಾವುದೇ ಬದಲಾವಣೆ ಇದ್ದರೆ ಪರಿಶೀಲನಾ ಪುಟ ತೋರಿಸುತ್ತದೆ."
+}

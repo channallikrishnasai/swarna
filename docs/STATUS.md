@@ -5,7 +5,7 @@ SWARNA is a transparent old-gold exchange prototype for the Tech4Bharat GAVS 202
 Every money figure comes from a deterministic, Decimal-only valuation engine. No AI model touches any figure.
 Every displayed value shows its source. Simulated data is labelled **DEMO**. Sample rates are labelled **illustrative rate**.
 
-Last milestone update: P0 flow complete end to end (steps 1–10 of the brief). Verified by 32 pytest, 3 Vitest and 2 Playwright tests (see below).
+Last milestone update: P0 flow complete end to end (steps 1–10 of the brief). Verified on PostgreSQL 16 (docker compose) and on SQLite. Verified by 32 pytest, 3 Vitest and 3 Playwright tests (see below).
 
 ## Implemented
 
@@ -29,7 +29,7 @@ Last milestone update: P0 flow complete end to end (steps 1–10 of the brief). 
 - **Tests**:
   - pytest: 32 passing (engine edge cases, hash chain, tamper cases, endpoint, full API flow)
   - Vitest: 3 passing (live state reducer, line-animation keys, evidence visibility after decline)
-  - Playwright: 2 passing on Chromium. One runs the full P0 flow across partner and customer contexts. One checks that 3D appears with `?3d=1` and is absent with `?3d=0`.
+  - Playwright: 3 passing on Chromium. One runs the full P0 flow across partner and customer contexts. One checks that 3D appears with `?3d=1` and is absent with `?3d=0`. One declines consent and checks that no receipt is issued and the offer stays reachable.
 
 ## Simulated (labelled)
 
@@ -42,7 +42,8 @@ Last milestone update: P0 flow complete end to end (steps 1–10 of the brief). 
 
 ## Planned / not done
 
-- **PostgreSQL path not exercised.** Docker Desktop was not running on the build machine, so the demo ran on SQLite. `docker-compose.yml` is written but untested here. Run `scripts/demo.ps1` with Docker Desktop started.
+- **pytest runs on SQLite only.** The Postgres path was checked with the demo and Playwright, not with pytest.
+- **Human rehearsal not done.** Timings are from the scripted flow (seed script about 1.0 s over five runs; Playwright P0 test about 2.8 s), not from a person clicking through with a second phone.
 - **Python version.** The brief asks for 3.12. The build machine has 3.14. Dependencies are unpinned ranges and were tested only on 3.14.
 - **`make`** is not installed on the build machine. The `Makefile` wraps `scripts/demo.ps1`, which is the path that was run.
 - **Append-only enforcement is at the application layer only.** A database trigger or a row-level revoke would add a second layer.

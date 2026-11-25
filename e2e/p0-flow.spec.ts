@@ -92,3 +92,27 @@ test("3D layer is optional: canvas with ?3d=1, and the Live Mirror works with ?3
   await expect(page.locator("canvas")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+test("declined consent: no receipt, and the customer can still see the offer and its evidence", async ({ page, request }) => {
+  const api = "http://127.0.0.1:8000";
+  const { id } = await (await request.post(`${api}/api/transactions`, { data: { reference: "Decline check · DEMO" } })).json();
+  const post = (path: string, body?: unknown) => request.post(`${api}/api/transactions/${id}${path}`, body === undefined ? {} : { data: body });
+  const measured = await post("/measurements", { gross_weight_g: "4.000", non_gold_weight_g: "0.500", fineness: "0.916", reference_rate_per_g_fine: "7000.00" });
+  expect(measured.ok()).toBe(true);
+  await post("/offer");
+  await post("/accept-offer");
+
+  await page.goto(`${CUSTOMER}/#/t/${id}/consent`);
+  await page.getByRole("button", { name: "No, not now" }).click();
+  await expect(page.getByText("You did not consent. No receipt has been issued.")).toBeVisible();
+
+  // Evidence stays reachable: the Review screen still shows the offer breakdown.
+  await page.getByRole("button", { name: "Look at the offer again" }).click();
+  await expect(page.getByText("Net weight", { exact: true })).toBeVisible();
+  await expect(page.getByText("Offer", { exact: true })).toBeVisible();
+
+  // No receipt exists, and the verify screen says so.
+  const verify = await (await request.get(`${api}/api/verify/${id}`)).json();
+  expect(verify.checks.timestamp.ok).toBe(false);
+  expect(verify.checks.consent.detail).toBe("declined");
+});

@@ -1,0 +1,20 @@
+# Local PostgreSQL for SWARNA. Development credentials only; never reuse them elsewhere.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: swarna
+      POSTGRES_PASSWORD: swarna_dev
+      POSTGRES_DB: swarna
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U swarna -d swarna"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    volumes:
+      - swarna-pg:/var/lib/postgresql/data
+
+volumes:
+  swarna-pg:

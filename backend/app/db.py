@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import os
 from collections.abc import Iterator
+from pathlib import Path
 
 from sqlalchemy import JSON, BigInteger, Integer, String, Text, create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
-DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./swarna-dev.db")
+DEFAULT_SQLITE = (Path(__file__).resolve().parents[1] / "swarna-dev.db").as_posix()
+DATABASE_URL = os.environ.get("DATABASE_URL", f"sqlite:///{DEFAULT_SQLITE}")
 
 
 class Base(DeclarativeBase):

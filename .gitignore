@@ -9,3 +9,6 @@ dist/
 test-results/
 playwright-report/
 .pytest_cache/
+*.db
+.logs/
+scripts/.demo-pids

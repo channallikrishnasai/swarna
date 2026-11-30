@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SWARNA — 3D Scroll Experience</title>
+<style>
+:root{--bg:#0B0906;--cream:#F6EAD2;--muted:#B5A68A;--gold:#B98A38;--warm:#E8B04A;--hi:#FFD98A;--line:rgba(185,138,56,.28)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--cream);font-family:Inter,"Helvetica Neue",Arial,sans-serif}
+#scroll{height:800vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:28px 6vw;font-size:15px;letter-spacing:.12em;z-index:2;font-family:Georgia,serif;color:var(--cream)}
+#nav span+span{font-family:Inter,Arial,sans-serif;letter-spacing:.06em;color:var(--muted);font-size:14px}
+#progress{position:absolute;bottom:0;left:0;height:2px;background:var(--warm);width:0;z-index:2}
+.overlay{position:absolute;pointer-events:none;opacity:0;z-index:1}
+.caption{left:6vw;top:50%;transform:translateY(-50%);max-width:34vw}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;margin:0 0 18px;font-size:clamp(32px,3.9vw,60px);line-height:1.08}
+h2 em{font-style:normal;color:var(--hi)}
+p{color:var(--muted);font-size:clamp(15px,1.2vw,20px);line-height:1.55;margin:0}
+.eyebrow{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.demo{font-size:11px;letter-spacing:.16em;color:var(--warm);border:1px solid var(--line);padding:3px 8px;border-radius:4px;margin-left:8px;vertical-align:middle}
+.panel{right:6vw;top:50%;transform:translateY(-50%);width:min(400px,30vw);background:rgba(21,17,12,.86);border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+.row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.row span{color:var(--muted)}
+.amount{font-family:Georgia,serif;font-size:44px;margin:14px 0 6px}
+.center{left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(11,9,6,.55)}
+.center h2{font-size:clamp(36px,4.6vw,76px);margin-bottom:26px}
+.cards{display:flex;gap:28px;margin-top:20px}
+.card{width:min(520px,38vw);text-align:left;background:rgba(21,17,12,.9);border:1px solid var(--line);border-radius:14px;padding:30px 32px}
+.card h3{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0 0 12px;color:var(--cream)}
+.card ul{margin:14px 0 0;padding-left:18px;color:var(--cream);font-size:17px;line-height:1.8}
+.btns{margin-top:40px;display:flex;gap:18px}
+.btn{padding:16px 30px;border-radius:40px;font-size:17px;font-weight:500;border:1px solid var(--line);color:var(--cream)}
+.btn.primary{background:linear-gradient(90deg,var(--gold),var(--warm));color:#140F08;border:none}
+</style>
+</head>
+<body>
+
+<div id="scroll">
+  <div id="stage">
+    <canvas id="gl"></canvas>
+    <div id="nav"><span>SWARNA</span><span>Digital Gold Passport</span></div>
+
+    <div class="overlay caption" id="o-hero">
+      <div class="eyebrow">Gold valuation and fair exchange</div>
+      <h2>Your Gold.<br>Your Story.<br><em>Your Proof.</em></h2>
+      <p>Every gold transaction deserves more than a receipt.</p>
+    </div>
+
+    <div class="overlay caption" id="o-open">
+      <div class="eyebrow">Digital Gold Passport</div>
+      <h2>Open it. Every page is a <em>record.</em></h2>
+      <p>Identity, gold assets, valuation, transactions and evidence. All values shown are sample data, labelled DEMO.</p>
+    </div>
+
+    <div class="overlay caption" id="o-valuation">
+      <div class="eyebrow">Gold valuation</div>
+      <h2>Know what your gold is worth. <em>Before you exchange it.</em></h2>
+      <p>Gross weight becomes net gold weight, then an estimated value. This is an estimate, not a guaranteed jeweller purchase offer.</p>
+    </div>
+
+    <div class="overlay panel" id="o-valpanel">
+      <div class="eyebrow">Calculation <span class="demo">DEMO</span></div>
+      <div class="amount" id="v-value"></div>
+      <div class="row"><span>Gross weight</span><b id="v-gross"></b></div>
+      <div class="row"><span>Purity factor</span><b id="v-purity"></b></div>
+      <div class="row"><span>Net gold weight</span><b id="v-net"></b></div>
+      <div class="row"><span>Deductions</span><b id="v-ded"></b></div>
+      <div class="row"><span>Valuation as on</span><b id="v-asof"></b></div>
+    </div>
+
+    <div class="overlay caption" id="o-pages">
+      <div class="eyebrow">Transaction history and evidence</div>
+      <h2>Pages turn. Each one is a <em>record.</em></h2>
+      <p>Gold assets, valuation, transaction history and trust evidence. Ask SWARNA explains these records; it is not proof of authenticity.</p>
+    </div>
+
+    <div class="overlay caption" id="o-network">
+      <div class="eyebrow">Trust architecture</div>
+      <h2>Each record is linked to <em>the one before it.</em></h2>
+      <p>Local checks run on this server. Independent external verification is a separate step and is not shown here.</p>
+    </div>
+
+    <div class="overlay center" id="o-partners">
+      <h2>Two partner paths. <em>One record.</em></h2>
+      <p>Partner programmes shown for illustration. No partnership or regulatory approval is implied.</p>
+      <div class="cards">
+        <div class="card"><h3>For Jewellers</h3><p>Build customer trust with transparent valuations and verifiable exchange records.</p>
+          <ul><li>Partner Console</li><li>QR joining and onboarding</li><li>Receipts and Karigar ledger</li></ul></div>
+        <div class="card"><h3>For Lenders</h3><p>Bring greater transparency and traceability to gold-backed transactions.</p>
+          <ul><li>Customer asset records</li><li>Valuation evidence</li><li>Risk and verification workflow</li></ul></div>
+      </div>
+    </div>
+
+    <div class="overlay center" id="o-final">
+      <div class="eyebrow">Get started</div>
+      <h2>Your Gold Deserves a <em>Better Record.</em></h2>
+      <p>Start building a more transparent, verifiable history for your gold.</p>
+      <div class="btns"><span class="btn primary">Create Your Digital Passport</span><span class="btn">Explore SWARNA</span></div>
+    </div>
+
+    <div id="progress"></div>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
